@@ -1,0 +1,11 @@
+.readings-table {
+  --bs-table-striped-bg: rgba(0, 0, 0, 0.02);
+}
+
+.readings-result {
+  width: 100%;
+}
+
+.text-capitalize {
+  text-transform: capitalize;
+}

@@ -1,0 +1,14 @@
+:host {
+  --layout-min-width: 1024px;
+  --layout-width: 60%;
+}
+
+.container {
+  width: var(--layout-width);
+  min-width: var(--layout-min-width);
+  margin: 0 auto;
+}
+
+.content {
+  padding: 20px 0px;
+}

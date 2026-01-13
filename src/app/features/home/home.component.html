@@ -1,0 +1,48 @@
+@if (user(); as u) {
+
+  <div class="card mx-auto mt-4" style="max-width: 640px;">
+    <div class="card-body">
+
+      <h5 class="card-title mb-3">
+        {{ u.fullName }}
+      </h5>
+
+      <dl class="row mb-0">
+
+        <dt class="col-4 text-muted">Лицевой счёт</dt>
+        <dd class="col-8">{{ u.accountNumber }}</dd>
+
+        <dt class="col-4 text-muted">Адрес</dt>
+        <dd class="col-8">{{ u.address }}</dd>
+
+        <dt class="col-4 text-muted">Email</dt>
+        <dd class="col-8">
+          {{ u.email ?? '—' }}
+        </dd>
+
+        <dt class="col-4 text-muted">Телефон</dt>
+        <dd class="col-8">
+          {{ u.phone ?? '—' }}
+        </dd>
+
+        <dt class="col-4 text-muted">Роль</dt>
+        <dd class="col-8">
+          @if (u.isAdmin) {
+            <span class="badge bg-primary">Администратор</span>
+          } @else {
+            <span class="badge bg-secondary">Пользователь</span>
+          }
+        </dd>
+
+      </dl>
+
+    </div>
+  </div>
+
+} @else {
+
+  <div class="text-center text-muted mt-5">
+    Загрузка данных пользователя…
+  </div>
+
+}

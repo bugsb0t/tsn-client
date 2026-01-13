@@ -1,0 +1,29 @@
+.readings-table {
+  --bs-table-striped-bg: rgba(0, 0, 0, 0.02);  
+}
+
+.readings-card {
+  max-width: 900px;
+  width: 100%;
+}
+
+.readings-locked {
+  max-width: 500px;
+  width: 100%;
+}
+
+.meter-info {
+  min-width: 240px;
+}
+
+.reading-input {
+  max-width: 160px;
+}
+
+.readings-result {
+  width: 100%;
+}
+
+.text-capitalize {
+  text-transform: capitalize;
+}

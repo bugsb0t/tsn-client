@@ -1,0 +1,97 @@
+nav.navbar {
+  color: var(--color-dark-blue);
+  padding-left: 0;
+  padding-right: 0;  
+  height: 64px;
+}
+
+/* Контейнер той же ширины, что и весь сайт */
+.container-header {
+  width: var(--layout-width);
+  min-width: var(--layout-min-width);
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+}
+
+/* Логотип */
+.logo-img {
+  height: 40px;
+}
+
+/* Меню */
+.nav-link {
+  color: black;
+  font-family: var(--font-main);
+  font-weight: 500;
+  font-size: 14px;
+  line-height: 20px;  
+}
+
+.nav-link:hover {
+  color: var(--color-light-blue);
+}
+
+.nav-link.active {
+  color: var(--color-light-blue);
+  cursor: default;
+}
+
+.navbar-nav {
+  gap: 20px;
+}
+
+.main-menu {
+  display: flex;
+  gap: 24px;
+  align-items: center;
+}
+
+/* Пользователь и кнопка */
+.username {
+  display: flex;
+  align-items: center;
+  height: 40px;
+  font-family: var(--font-main);
+  font-weight: 500;
+  color: var(--color-light-blue);
+}
+
+.header-action-btn {
+  min-width: 80px;
+  text-align: center;
+}
+
+.admin-link {
+  cursor: pointer;
+  text-decoration: underline;
+}
+
+.admin-link:hover {
+  color: var(--color-light-blue);
+}
+
+/* Кнопка "Вернуться" */
+.admin-back {
+  text-decoration: none;
+  color: var(--color-dark-blue);
+}
+
+.admin-back-text {
+  font-family: var(--font-main);
+  font-weight: 500;
+  font-size: 14px;
+}
+
+.admin-back:hover .admin-back-text {
+  color: var(--color-light-blue);
+}
+
+/* Метка "Администрирование" справа */
+.admin-mode {
+  font-family: var(--font-main);
+  font-size: 13px;
+  font-weight: 500;
+  color: #6c757d;
+  white-space: nowrap;
+}

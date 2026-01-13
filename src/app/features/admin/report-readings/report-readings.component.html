@@ -1,0 +1,111 @@
+<!-- Фильтры -->
+@if (users().length > 0) {
+
+  <div class="row g-3 mb-3 ms-5 align-items-end">
+
+    <!-- пользователь -->
+    <div class="col-12 col-md-4 me-5">
+      <select
+        class="form-select"
+        [ngModel]="selectedUserId()"
+        (ngModelChange)="setUserFromSelect($event)"
+      >
+        <option value="">
+          Все жители
+        </option>
+
+        @for (u of sortedUsers(); track u.id) {
+          <option
+            [value]="u.id"
+            [class.text-muted]="!u.isActive">
+            {{ u.accountNumber }} — {{ u.fullName }}
+            @if (!u.isActive) {
+              <span class="small"> (неактивен)</span>
+            }            
+          </option>
+        }
+      </select>
+    </div>
+
+    <!-- месяц -->
+    <div class="col-12 col-md-3">
+      <div class="d-flex align-items-center gap-2">
+        <span class="text-muted small">Месяц:</span>
+        <input
+          type="month"
+          class="form-control"
+          [ngModel]="month()"
+          (ngModelChange)="setMonth($event)"
+        />
+      </div>
+    </div>
+
+    <!-- экспорт -->
+    <div class="col-12 col-md-2">
+      <button
+        type="button"
+        class="btn btn-light ms-5
+              d-inline-flex align-items-center justify-content-center gap-2"
+        [disabled]="reportReadings().length === 0"
+        (click)="exportCsv()"
+        title="Экспорт в CSV"
+      >
+        <i class="bi bi-filetype-csv fs-5"></i>
+        <span class="small d-none d-md-inline">Экспорт</span>
+      </button>
+    </div> 
+
+  </div>
+}
+
+@if (loading()) {
+  <div class="text-muted text-center py-4">
+    Загрузка отчёта…
+  </div>
+}
+
+@if (error()) {
+  <div class="alert alert-danger">
+    {{ error() }}
+  </div>
+}
+
+@if (!loading() && reportReadings().length > 0) {
+
+  <div class="report-readings-result">
+
+    <table class="table table-sm table-striped align-middle admin-table">
+      <thead>
+        <tr>
+          <th>ЛС</th>
+          <th>ФИО</th>
+          <th>Услуга</th>
+          <th>Счётчик</th>
+          <th>Дата</th>
+          <th>Показание</th>          
+        </tr>
+      </thead>
+
+      <tbody>
+        @for (r of reportReadings(); track r.id) {
+          <tr>
+            <td>{{ r.accountNumber }}</td>
+            <td>{{ r.fullName }}</td>
+            <td>{{ r.serviceType }}</td>
+            <td>{{ r.serialNumber || '—' }}</td>
+            <td>{{ r.readingDate | date:'dd.MM.yyyy' }}</td>
+            <td>{{ r.readingValue }}</td>
+          </tr>
+        }
+      </tbody>
+    </table>
+
+  </div>
+
+} @else if (!loading()) {
+
+  <div class="text-muted py-4 text-center">
+    Нет показаний за выбранный месяц
+  </div>
+
+}

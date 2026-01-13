@@ -1,0 +1,73 @@
+<nav class="navbar navbar-expand border-bottom">
+  <div class="container-header">
+
+    <a class="navbar-brand d-flex align-items-center" routerLink="/">
+      <img src="/logo.png" alt="Лого" class="logo-img me-3">
+    </a>
+
+    <ul class="navbar-nav me-auto">
+
+      <li class="nav-item">
+        <a class="nav-link"
+           routerLink="/"
+           routerLinkActive="active"
+           [routerLinkActiveOptions]="{ exact: true }">ГЛАВНАЯ</a>
+      </li>
+
+      <li class="nav-item">
+        <a class="nav-link"
+           routerLink="/readings"
+           routerLinkActive="active">ПОКАЗАНИЯ</a>
+      </li>
+
+      <!-- TODO: на будущее -->
+      <li class="nav-item">
+        <a class="nav-link disabled text-muted"
+           routerLink="/payments"
+           routerLinkActive="active">НАЧИСЛЕНИЯ</a>
+      </li>
+
+      <li class="nav-item">
+        <a class="nav-link disabled text-muted" 
+           routerLink="/meters"
+           routerLinkActive="active">СЧЁТЧИКИ</a>
+      </li>      
+
+      <li class="nav-item">
+        <a class="nav-link disabled text-muted"
+           routerLink="/invoices"
+           routerLinkActive="active">КВИТАНЦИИ</a>
+      </li>
+
+    </ul>
+
+    @if (user()) {
+      <div class="user d-flex align-items-center gap-2">
+
+        @if (user()!.isAdmin) {
+          <a
+            class="username admin-link"
+            routerLink="/admin"
+            routerLinkActive="active"            
+            title="Перейти в администрирование">
+            <i class="bi bi-balloon-heart me-1 icon-default"></i>
+            <i class="bi bi-balloon-heart-fill me-1 icon-hover"></i>
+            {{ user()!.accountNumber }}
+          </a>
+        } @else {
+          <span class="username">
+            {{ user()!.accountNumber }}
+          </span>
+        }
+
+        <button
+          class="btn btn-outline-primary btn-sm header-action-btn"
+          (click)="logout()">
+          Выйти
+        </button>
+
+      </div>
+    }
+
+  </div>
+</nav>

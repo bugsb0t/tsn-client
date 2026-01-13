@@ -1,0 +1,230 @@
+<!-- заголовок -->
+<button class="btn btn-primary mb-3" (click)="openCreate()">
+  + Добавить
+</button>
+
+@if (loading()) {
+  <div class="text-muted">Загрузка…</div>
+}
+
+@if (error()) {
+  <div class="text-danger">{{ error() }}</div>
+}
+
+<!-- таблица -->
+<table class="table table-sm table-striped align-middle admin-table">
+  <thead>
+    <tr>
+      <th>ЛС</th>
+      <th>Адрес</th>
+      <th>ФИО</th>
+      <th>Телефон</th>
+      <th>Электронный адрес</th>
+      <th>Роль</th>
+      <th>Статус</th>
+      <th style="width: 30px;"></th>
+    </tr>
+  </thead>
+
+  <tbody>
+    @for (u of users(); track u.id) {
+      <tr [class.row-inactive]="!u.isActive">
+        <td>{{ u.accountNumber }}</td>
+        <td>{{ u.address }}</td>
+        <td>{{ u.fullName }}</td>
+        <td>{{ u.phone ?? '—' }}</td>
+        <td>{{ u.email ?? '—' }}</td>
+
+        <td>
+          @if (u.isAdmin) {
+            <span class="badge bg-warning text-dark">
+              Админ
+            </span>
+          } @else {
+            <span class="badge bg-secondary">
+              Житель
+            </span>
+          }
+        </td>
+
+        <td>{{ u.isActive ? 'Активен' : 'Отключён' }}</td>
+
+        <td class="text-end action-cell">
+          @if (!u.isAdmin) {
+            <i
+              class="bi bi-pencil-square edit-icon"
+              (click)="openEdit(u)"
+              title="Редактировать">
+            </i>
+          }
+</td>
+      </tr>
+    }
+  </tbody>
+</table>
+
+<!-- modal -->
+@if (modalMode(); as mode) {
+  <div class="modal-backdrop-custom">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h5 class="modal-title">
+          @if (mode === 'create') {
+            Новый пользователь
+          } @else {
+            Редактирование пользователя
+          }
+        </h5>
+        <button class="btn-close" (click)="closeModal()"></button>
+      </div>
+
+      <form
+        [formGroup]="form"
+        class="modal-body"
+        autocomplete="off">
+
+        <!-- секция аккаунта -->
+        <div class="form-section">
+          <div class="input-group">
+            @if (mode === 'create') {
+              <span class="input-group-text">LS</span>
+            }
+            <input
+              class="form-control"
+              placeholder="Лицевой счёт (4 цифры)"
+              formControlName="accountNumber"
+              autocomplete="username"
+              [class.input-invalid]="form.controls.accountNumber.invalid &&
+                (form.controls.accountNumber.touched || form.controls.accountNumber.dirty)"
+            />
+          </div>
+
+          @if (mode === 'create') {
+            <div class="input-group">
+              <input
+                [type]="showPassword ? 'text' : 'password'"
+                class="form-control"
+                placeholder="Пароль"
+                formControlName="password"
+                autocomplete="new-password"
+              />
+
+              <button
+                type="button"
+                class="btn btn-outline-secondary"
+                (click)="togglePassword()"
+                tabindex="-1"
+                aria-label="Показать или скрыть пароль">
+                <i
+                  class="bi"
+                  [class.bi-eye]="!showPassword"
+                  [class.bi-eye-slash]="showPassword">
+                </i>
+              </button>
+            </div>           
+          }
+        </div>
+
+        <!-- разделитель -->
+        <div class="form-divider"></div>
+
+        <!-- секция доп. данных -->
+        <div class="form-section">
+          <div class="form-edit-cell">
+            <small>
+              Абонент <span class="text-danger">*</span>
+            </small>
+            <input
+              class="form-control"
+              placeholder="Имя Фамилия"
+              formControlName="fullName"
+              autocomplete="fullName"
+              [class.input-invalid]="form.controls.fullName.invalid && form.controls.fullName.touched"
+            />
+            @if (form.controls.fullName.touched && form.controls.fullName.invalid) {
+              <div class="invalid-feedback d-block">
+                @if (form.controls.fullName.errors?.['required']) {
+                  Имя обязательно
+                }
+                @else if (form.controls.fullName.errors?.['minlength']) {
+                  Минимум 2 символа
+                }
+              </div>
+            }              
+          </div>
+
+          <div class="form-edit-cell">
+            <small>
+              Адрес <span class="text-danger">*</span>
+            </small>
+            <input
+              class="form-control"
+              placeholder="Восточная, 1"
+              formControlName="address"
+              autocomplete="address"
+              [class.input-invalid]="form.controls.address.invalid && form.controls.address.touched"
+            />
+            @if (form.controls.address.touched && form.controls.address.invalid) {
+              <div class="invalid-feedback d-block">
+                @if (form.controls.address.errors?.['required']) {
+                  Адрес обязателен
+                }
+                @else if (form.controls.address.errors?.['minlength']) {
+                  Минимум 10 символов
+                }
+              </div>
+            }            
+          </div>          
+
+          <div class="form-edit-cell">
+            <small>Электронный адрес:</small>
+            <input
+              class="form-control"
+              placeholder="ivan.ivanov@mail.com"
+              formControlName="email"
+              autocomplete="email"
+            />            
+          </div>
+
+          <div class="form-edit-cell">
+            <small>Телефон:</small>
+            <input
+              class="form-control"
+              placeholder="+7(123)456-78-90"
+              formControlName="phone"
+              autocomplete="tel"
+            />
+          </div>
+
+          @if (mode === 'edit') {
+            <label class="form-check mt-2">
+              <input
+                type="checkbox"
+                class="form-check-input"
+                formControlName="isActive"
+              />
+              <span class="form-check-label">Активен</span>
+            </label>
+          }
+        </div>
+
+      </form>
+
+      <div class="modal-footer">
+        <button
+          type="button"
+          class="btn btn-success"
+          [disabled]="form.invalid"
+          (click)="save()">
+          Сохранить
+        </button>
+        <button
+          type="button"
+          class="btn btn-secondary"
+          (click)="closeModal()">
+          Отмена
+        </button>
+      </div>
+    </div>
+  </div>
+}

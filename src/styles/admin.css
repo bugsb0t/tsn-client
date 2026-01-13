@@ -1,0 +1,37 @@
+/* делаем более светлым чередующиеся строки */
+.admin-table {
+  --bs-table-striped-bg: rgba(0, 0, 0, 0.02);
+}
+
+.admin-table thead th {
+  padding-left: 10px;
+  vertical-align: middle;
+}
+
+/* строки неактивных */
+.row-inactive td {
+  opacity: 0.55;
+}
+
+.row-inactive .edit-icon {
+  opacity: 0.6;
+}
+
+.row-inactive .edit-icon:hover {
+  opacity: 0.8;
+}
+
+/* надписи над полями */
+.form-edit-cell {
+  padding-top: 10px;  
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+
+  small {
+    padding-left: 5px;
+    color: #6c757d;
+    font-size: 0.85rem;
+    line-height: 1;
+  }
+}

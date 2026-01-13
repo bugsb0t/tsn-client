@@ -1,0 +1,54 @@
+<nav class="navbar navbar-expand border-bottom">
+  <div class="container-header d-flex align-items-center">
+
+    <a class="navbar-brand d-flex align-items-center" routerLink="/admin">
+      <img src="/logo_admin.png" alt="Лого" class="logo-img me-3">
+    </a>
+
+    <ul class="navbar-nav me-auto main-menu">
+
+      <li class="nav-item">
+        <a
+          class="nav-link"
+          routerLink="/admin/users"
+          routerLinkActive="active">
+          ПОЛЬЗОВАТЕЛИ
+        </a>
+      </li>
+
+      <li class="nav-item">
+        <a
+          class="nav-link"
+          routerLink="/admin/meters"
+          routerLinkActive="active">
+          СЧЁТЧИКИ
+        </a>
+      </li>
+
+      <li class="nav-item">
+        <a
+          class="nav-link"
+          routerLink="/admin/report-readings"
+          routerLinkActive="active">
+          ПОКАЗАНИЯ
+        </a>
+      </li>      
+
+    </ul>
+
+    @if (user()) {
+      <div class="user d-flex align-items-center gap-2">
+        <span class="username">
+          <i class="bi bi-balloon-heart-fill me-1"></i>{{ user()!.accountNumber }}
+        </span>
+        <a
+          class="btn btn-outline-primary btn-sm header-action-btn"
+          routerLink="/"
+          title="Вернуться в личный кабинет">
+          Назад
+        </a>
+      </div>
+    }
+
+  </div>
+</nav>

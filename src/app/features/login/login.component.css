@@ -1,0 +1,27 @@
+.login-wrapper {
+  height: 100vh;  
+}
+
+.login-box {
+  width: 380px;
+  border-radius: 12px;
+}
+
+.logo-img {
+  height: 40px;
+  width: auto;
+  max-width: 150px;
+  display: block;
+  margin: 0 auto 0.5rem;
+}
+
+.btn-primary {
+  background-color: var(--color-light-blue);
+  border-color: var(--color-light-blue);
+  font-weight: 600;
+}
+
+.btn-primary:hover {
+  background-color: #0360ec;
+  border-color: #0360ec;
+}
